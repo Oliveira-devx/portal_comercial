@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido {{ pedido.ID_Pedido }} | Portal Comercial{% endblock %}
+{% block conteudo %}
+<h1>Pedido {{ pedido.ID_Pedido }}</h1>
+<p><a href="{{ url_for('pedidos') }}">&larr; Voltar para pedidos</a></p>
+<ul>
+  <li><strong>Data:</strong> {{ pedido.Data_Pedido }}</li>
+  <li><strong>Cliente:</strong> {{ pedido.Cliente }}</li>
+  <li><strong>Loja:</strong> {{ pedido.Loja }}</li>
+  <li><strong>Vendedor:</strong> {{ pedido.Vendedor or "não informado" }}</li>
+  <li><strong>Status:</strong> {{ pedido.Status }}</li>
+  <li><strong>Origem:</strong> {{ pedido.Origem_Registro }}</li>
+  <li><strong>Valor total:</strong> {{ pedido.Valor_Total }}</li>
+</ul>
+
+<h2>Itens</h2>
+{% if itens %}
+<table>
+  <tr>{% for coluna in itens[0] %}<th>{{ coluna }}</th>{% endfor %}</tr>
+  {% for item in itens %}
+  <tr>{% for valor in item.values() %}<td>{{ "não informado" if valor is none else valor }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+<p><strong>Soma dos itens:</strong> {{ soma_itens }}</p>
+{% else %}
+<p>Nenhum item neste pedido.</p>
+{% endif %}
+
+<h2>Pagamentos</h2>
+{% if pagamentos %}
+<table>
+  <tr>{% for coluna in pagamentos[0] %}<th>{{ coluna }}</th>{% endfor %}</tr>
+  {% for pg in pagamentos %}
+  <tr>{% for valor in pg.values() %}<td>{{ "não informado" if valor is none else valor }}</td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nenhum pagamento registrado.</p>
+{% endif %}
+{% endblock %}
